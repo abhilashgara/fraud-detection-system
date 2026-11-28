@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection System - Architecture Diagrams</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #1a73e8;
+            border-bottom: 3px solid #1a73e8;
+            padding-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        .diagram-section {
+            margin: 50px 0;
+            padding: 30px;
+            background: #f9f9f9;
+            border-left: 5px solid #1a73e8;
+            border-radius: 4px;
+        }
+
+        .diagram-section h2 {
+            font-size: 1.8em;
+            color: #1a73e8;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .diagram-section h3 {
+            font-size: 1.1em;
+            color: #555;
+            margin: 20px 0 10px 0;
+        }
+
+        .diagram-description {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+        }
+
+        .mermaid svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .key-points {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            border-left: 4px solid #1a73e8;
+        }
+
+        .key-points ul {
+            margin-left: 20px;
+            color: #333;
+        }
+
+        .key-points li {
+            margin: 8px 0;
+        }
+
+        .latency-info {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                max-width: 100%;
+                box-shadow: none;
+                padding: 0;
+            }
+            .diagram-section {
+                page-break-inside: avoid;
+                margin: 30px 0;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            .diagram-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏗️ Real-Time Fraud Detection System</h1>
+        <p class="subtitle">Architecture Diagrams & System Design</p>
+        <p class="subtitle" style="border-top: 1px solid #ddd; padding-top: 20px; margin-top: 20px;">Major Financial Bank • Cloud-Native Fraud Detection System Uplift • November 28, 2026</p>
+
+        <!-- SOLUTION ARCHITECTURE DIAGRAM -->
+        <div class="diagram-section">
+            <h2>1. Solution Architecture Diagram</h2>
+            <p class="diagram-description">
+                Complete microservices architecture showing all major components, data flows, and external system integrations.
+                This diagram illustrates how the transaction flows through the system from ingestion to alert delivery.
+            </p>
+
+            <div class="mermaid">
+graph TB
+    subgraph "External Systems"
+        Banking["🏦 Banking Core System<br/>(Transactions)"]
+        Analyst["👥 Fraud Analyst<br/>(Dashboard)"]
+    end
+
+    subgraph "API Gateway Layer"
+        ALB["Application Load Balancer<br/>(Route 53)"]
+    end
+
+    subgraph "Kubernetes Cluster (EKS)"
+        subgraph "Microservices"
+            Ingestion["📥 Transaction Ingestion<br/>(Go + gRPC)"]
+            Detection["🔍 Fraud Detection<br/>(Python + TensorFlow)"]
+            Alerts["🚨 Alert Service<br/>(Go + WebSocket)"]
+            Compliance["✅ Compliance Service<br/>(Go + PostgreSQL)"]
+            Analytics["📊 Analytics Service<br/>(Python + Airflow)"]
+            BFF["🌐 Frontend API (BFF)<br/>(Node.js + Socket.io)"]
+        end
+
+        subgraph "Service Mesh"
+            ServiceMesh["Istio<br/>(mTLS, Canary)"]
+        end
+    end
+
+    subgraph "Data Platform"
+        Kafka["📨 Apache Kafka<br/>- transactions.inbound<br/>- fraud.analysis.results<br/>- alerts.generated"]
+        PostgreSQL["🗄️ PostgreSQL RDS<br/>(Multi-AZ, 500GB)"]
+        Redis["⚡ Redis ElastiCache<br/>(6-node Cluster)"]
+    end
+
+    subgraph "Observability Stack"
+        Prometheus["📈 Prometheus"]
+        Grafana["📊 Grafana"]
+        ELK["📝 ELK Stack<br/>(Elasticsearch, Kibana)"]
+        Jaeger["🔗 Jaeger<br/>(Distributed Tracing)"]
+    end
+
+    Banking -->|1000 TPS| ALB
+    ALB -->|Route| Ingestion
+
+    Ingestion -->|Enrich & Validate| Kafka
+    Kafka -->|transactions.inbound| Detection
+    Detection -->|Inference| Kafka
+    Kafka -->|fraud.analysis.results| Alerts
+    Kafka -->|All Events| Compliance
+    Kafka -->|Fraud Data| Analytics
+
+    Alerts -->|Real-time| BFF
+    BFF -->|WebSocket| Analyst
+    BFF -->|Query| PostgreSQL
+
+    Detection -->|Cache| Redis
+    Compliance -->|Store| PostgreSQL
+    Analytics -->|Query| PostgreSQL
+
+    Ingestion & Detection & Alerts & Compliance & BFF -->|Metrics| Prometheus
+    Prometheus -->|Visualize| Grafana
+    Kafka & PostgreSQL & Redis -->|Logs| ELK
+    Ingestion & Detection & Alerts -->|Traces| Jaeger
+
+    style Banking fill:#e1f5ff
+    style Analyst fill:#e1f5ff
+    style Kafka fill:#fff3e0
+    style PostgreSQL fill:#f3e5f5
+    style Redis fill:#e8f5e9
+            </div>
+
+            <div class="key-points">
+                <h3>Key Architecture Elements:</h3>
+                <ul>
+                    <li><strong>Ingestion Layer:</strong> gRPC endpoint accepts transactions from banking core (1000 TPS peak)</li>
+                    <li><strong>Event Streaming:</strong> Apache Kafka as central nervous system with 3 main topics</li>
+                    <li><strong>Processing:</strong> Microservices communicate via Kafka events, not direct calls (loose coupling)</li>
+                    <li><strong>Real-time Delivery:</strong> WebSocket connection from Alert Service → Frontend → Analyst</li>
+                    <li><strong>Data Persistence:</strong> PostgreSQL for compliance, Redis for caching, Kafka for replay</li>
+                    <li><strong>Observability:</strong> Complete tracing, metrics, and logging across all components</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- EVENT FLOW DIAGRAM -->
+        <div class="diagram-section">
+            <h2>2. Event-Driven Architecture - Event Types & Publishers/Consumers</h2>
+            <p class="diagram-description">
+                Kafka-based event flow showing each event type, its publisher, consumers, and data contents.
+                This demonstrates the event-driven communication pattern that enables real-time processing.
+            </p>
+
+            <div class="mermaid">
+graph LR
+    subgraph "Event Topics"
+        T1["📨 Topic: transactions.inbound<br/>━━━━━━━━━━<br/>Publisher: Ingestion Service<br/>Consumers: Detection, Compliance<br/>━━━━━━━━━━<br/>Data: TransactionID, Amount,<br/>Account, Timestamp, Metadata<br/>━━━━━━━━━━<br/>Retention: 7 days"]
+
+        T2["📊 Topic: fraud.analysis.results<br/>━━━━━━━━━━<br/>Publisher: Detection Service<br/>Consumers: Alerts, Compliance,<br/>Analytics<br/>━━━━━━━━━━<br/>Data: TransactionID, FraudScore,<br/>RiskFactors, Decision<br/>━━━━━━━━━━<br/>Retention: 30 days"]
+
+        T3["🚨 Topic: alerts.generated<br/>━━━━━━━━━━<br/>Publisher: Alert Service<br/>Consumers: Frontend API,<br/>Compliance, Analytics<br/>━━━━━━━━━━<br/>Data: AlertID, Severity,<br/>Description, Assignment<br/>━━━━━━━━━━<br/>Retention: 90 days"]
+    end
+
+    subgraph "Services"
+        Ingestion["📥 Ingestion"]
+        Detection["🔍 Detection"]
+        Alerts["🚨 Alerts"]
+        Compliance["✅ Compliance"]
+        Analytics["📊 Analytics"]
+        Frontend["🌐 Frontend API"]
+    end
+
+    Ingestion -->|publishes| T1
+    T1 -->|consumes| Detection
+    T1 -->|consumes| Compliance
+
+    Detection -->|publishes| T2
+    T2 -->|consumes| Alerts
+    T2 -->|consumes| Compliance
+    T2 -->|consumes| Analytics
+
+    Alerts -->|publishes| T3
+    T3 -->|consumes| Frontend
+    T3 -->|consumes| Compliance
+    T3 -->|consumes| Analytics
+
+    style T1 fill:#fff3e0
+    style T2 fill:#fff3e0
+    style T3 fill:#fff3e0
+            </div>
+
+            <div class="key-points">
+                <h3>Event-Driven Benefits:</h3>
+                <ul>
+                    <li><strong>Loose Coupling:</strong> Services don't call each other directly - they publish/subscribe to events</li>
+                    <li><strong>Replay Capability:</strong> Events retained in Kafka enable transaction replay for model retraining</li>
+                    <li><strong>Scalability:</strong> Consumers can scale independently based on their own load</li>
+                    <li><strong>Auditability:</strong> Complete event history for compliance and debugging</li>
+                    <li><strong>Three Main Topics:</strong> transactions.inbound (raw), fraud.analysis.results (decisions), alerts.generated (actions)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- END-TO-END TRANSACTION FLOW -->
+        <div class="diagram-section">
+            <h2>3. End-to-End Transaction Flow - Latency Breakdown</h2>
+            <p class="diagram-description">
+                Complete timeline showing a transaction from arrival at the ingestion service through alert delivery to the analyst.
+                Demonstrates achievement of sub-500ms P95 latency requirement.
+            </p>
+
+            <div class="mermaid">
+graph TD
+    T0["<b>T0: 0ms</b><br/>Transaction Received<br/>by Ingestion Service"]
+
+    T1["<b>T0 + 10ms</b><br/>Ingestion Service<br/>- Validates schema<br/>- Enriches metadata<br/>- Publishes to Kafka"]
+
+    T2["<b>T0 + 50ms</b><br/>Detection Service<br/>- Consumes from Kafka<br/>- Feature engineering<br/>- Redis cache lookups"]
+
+    T3["<b>T0 + 100ms</b><br/>ML Model Inference<br/>- TensorFlow Serving<br/>- GPU acceleration<br/>- Score generation"]
+
+    T4["<b>T0 + 250ms</b><br/>Detection Output<br/>- FraudAnalyzed event<br/>- Fraud score: 0.95<br/>- Risk factors: [...]"]
+
+    T5["<b>T0 + 260ms</b><br/>Alert Service<br/>- Consumes result<br/>- Checks threshold<br/>- fraud_score >= 0.9 ✓"]
+
+    T6["<b>T0 + 270ms</b><br/>Alert Generation<br/>- Creates AlertGenerated event<br/>- Publishes to Kafka<br/>- Stores in PostgreSQL"]
+
+    T7["<b>T0 + 275ms</b><br/>Frontend API<br/>- Consumes from Redis Streams<br/>- Formats alert payload"]
+
+    T8["<b>T0 + 290ms</b><br/>WebSocket Push<br/>- Sends via persistent connection<br/>- Low-latency delivery"]
+
+    T9["<b>T0 + 300ms</b><br/>✅ ANALYST RECEIVES ALERT<br/>(Well below 500ms P95 target)"]
+
+    T0 --> T1
+    T1 --> T2
+    T2 --> T3
+    T3 --> T4
+    T4 --> T5
+    T5 --> T6
+    T6 --> T7
+    T7 --> T8
+    T8 --> T9
+
+    style T0 fill:#e3f2fd
+    style T9 fill:#c8e6c9
+    style T1 fill:#f5f5f5
+    style T2 fill:#f5f5f5
+    style T3 fill:#f5f5f5
+    style T4 fill:#f5f5f5
+    style T5 fill:#f5f5f5
+    style T6 fill:#f5f5f5
+    style T7 fill:#f5f5f5
+    style T8 fill:#f5f5f5
+            </div>
+
+            <div class="latency-info">
+                <strong>⏱️ Latency Analysis:</strong>
+                <ul>
+                    <li>Total End-to-End: <strong>300ms</strong> (well below 500ms P95 requirement)</li>
+                    <li>Detection Inference: <strong>100ms</strong> (ML model on GPU)</li>
+                    <li>Alert Generation: <strong>10ms</strong> (threshold check)</li>
+                    <li>WebSocket Delivery: <strong>15ms</strong> (persistent connection advantage)</li>
+                    <li>Buffer: 200ms headroom for network variations and system load spikes</li>
+                </ul>
+            </div>
+
+            <div class="key-points">
+                <h3>Critical Path Optimization:</h3>
+                <ul>
+                    <li><strong>Kafka Partitioning:</strong> transaction_id as key ensures event ordering per transaction</li>
+                    <li><strong>Feature Caching:</strong> Redis caches user/account features for fast lookup (reduces inference time)</li>
+                    <li><strong>GPU Acceleration:</strong> TensorFlow Serving with GPU reduces model inference from 300ms+ to 100ms</li>
+                    <li><strong>Async Processing:</strong> Compliance storage happens independently (doesn't block alert path)</li>
+                    <li><strong>WebSocket Persistence:</strong> Avoids polling latency and reduces server load 10x vs polling</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- KUBERNETES DEPLOYMENT ARCHITECTURE -->
+        <div class="diagram-section">
+            <h2>4. Multi-AZ Kubernetes Deployment Architecture</h2>
+            <p class="diagram-description">
+                AWS infrastructure design showing high availability across 3 Availability Zones with
+                redundancy for all critical components.
+            </p>
+
+            <div class="mermaid">
+graph TB
+    subgraph "AWS Region: us-east-1"
+        subgraph "Availability Zone A"
+            Direction["Route 53<br/>(DNS Failover)"]
+            ALB["Application Load Balancer"]
+
+            AZ_A["AZ A: us-east-1a"]
+
+            Master_A["🎛️ Master Node<br/>(Control Plane)"]
+            Worker_A1["👷 Worker Node<br/>m5.xlarge"]
+            Worker_A2["👷 Worker Node<br/>m5.xlarge"]
+
+            Pods_A["Microservice Pods<br/>- Ingestion<br/>- Detection<br/>- Alerts"]
+
+            AZ_A --> Master_A
+            AZ_A --> Worker_A1
+            AZ_A --> Worker_A2
+            Worker_A1 --> Pods_A
+            Worker_A2 --> Pods_A
+        end
+
+        subgraph "Availability Zone B"
+            AZ_B["AZ B: us-east-1b"]
+
+            Master_B["🎛️ Master Node<br/>(Control Plane)"]
+            Worker_B1["👷 Worker Node<br/>m5.xlarge"]
+            Worker_B2["👷 Worker Node<br/>m5.xlarge"]
+
+            Pods_B["Microservice Pods<br/>- Ingestion<br/>- Detection<br/>- Alerts"]
+
+            AZ_B --> Master_B
+            AZ_B --> Worker_B1
+            AZ_B --> Worker_B2
+            Worker_B1 --> Pods_B
+            Worker_B2 --> Pods_B
+        end
+
+        subgraph "Availability Zone C"
+            AZ_C["AZ C: us-east-1c"]
+
+            Master_C["🎛️ Master Node<br/>(Control Plane)"]
+            Worker_C1["👷 Worker Node<br/>m5.xlarge"]
+            Worker_C2["👷 Worker Node<br/>m5.xlarge"]
+
+            Pods_C["Microservice Pods<br/>- Ingestion<br/>- Detection<br/>- Alerts"]
+
+            AZ_C --> Master_C
+            AZ_C --> Worker_C1
+            AZ_C --> Worker_C2
+            Worker_C1 --> Pods_C
+            Worker_C2 --> Pods_C
+        end
+
+        subgraph "Shared Across AZs"
+            Kafka_SG["☁️ Kafka Cluster<br/>(3 Brokers, 3x Replication)<br/>Cross-AZ Deployment"]
+            DB_SG["☁️ PostgreSQL RDS<br/>(Multi-AZ Active-Standby)<br/>500GB gp3, 3-way replication"]
+            Redis_SG["☁️ Redis ElastiCache<br/>(6-node Cluster)<br/>3 Primary + 3 Replica"]
+            Elastic_SG["☁️ Elasticsearch Cluster<br/>(3 nodes)<br/>Log Aggregation"]
+            NAT["🔗 NAT Gateways<br/>(1 per AZ)"]
+        end
+
+        Direction --> ALB
+        ALB --> Worker_A1 & Worker_B1 & Worker_C1
+
+        Pods_A & Pods_B & Pods_C -->|Publish/Subscribe| Kafka_SG
+        Pods_A & Pods_B & Pods_C -->|Query| DB_SG
+        Pods_A & Pods_B & Pods_C -->|Cache| Redis_SG
+        Pods_A & Pods_B & Pods_C -->|Logs| Elastic_SG
+
+        Worker_A1 & Worker_B1 & Worker_C1 --> NAT
+    end
+
+    style Direction fill:#e1f5ff
+    style ALB fill:#e1f5ff
+    style Master_A fill:#fff3e0
+    style Master_B fill:#fff3e0
+    style Master_C fill:#fff3e0
+    style Kafka_SG fill:#f3e5f5
+    style DB_SG fill:#f3e5f5
+    style Redis_SG fill:#e8f5e9
+    style Elastic_SG fill:#fce4ec
+            </div>
+
+            <div class="key-points">
+                <h3>High Availability Strategy:</h3>
+                <ul>
+                    <li><strong>Multi-AZ Deployment:</strong> Services distributed across 3 AZs ensures one AZ failure doesn't impact availability</li>
+                    <li><strong>Kubernetes Masters:</strong> AWS-managed multi-AZ control plane (implicit redundancy)</li>
+                    <li><strong>Worker Nodes:</strong> 3-15 nodes via Auto Scaling Group, min 3 (1 per AZ)</li>
+                    <li><strong>Data Replication:</strong> Kafka 3x replication, PostgreSQL active-standby, Redis 1:1 replicas</li>
+                    <li><strong>Load Balancing:</strong> ALB distributes traffic across AZs; Route 53 enables DNS failover</li>
+                    <li><strong>Network Isolation:</strong> NAT Gateway per AZ ensures consistent egress IP per zone</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- DATA FLOW ARCHITECTURE -->
+        <div class="diagram-section">
+            <h2>5. Data Architecture & Storage Strategy</h2>
+            <p class="diagram-description">
+                Complete data storage design showing hot/warm/cold tiering for compliance retention,
+                caching layers for performance, and backup strategy.
+            </p>
+
+            <div class="mermaid">
+graph TB
+    Transaction["📥 Transaction<br/>Event"]
+
+    subgraph "Real-Time Processing Layer"
+        Kafka["Kafka Streams<br/>(7-day retention)"]
+        Redis["🚀 Redis Cache<br/>(Feature Cache)<br/>TTL: 5-24 hours<br/>Size: ~10GB"]
+    end
+
+    subgraph "Hot Storage (90 days)"
+        PostgreSQL["🗄️ PostgreSQL RDS<br/>- Transactions table<br/>- Audit log<br/>- Alerts table<br/>- Model metadata<br/>━━━━━━━━━━<br/>Size: 500GB gp3<br/>Multi-AZ, 3-way replication<br/>Backups: Daily + 35-day PITR"]
+    end
+
+    subgraph "Warm Storage (1 year)"
+        S3Warm["☁️ AWS S3 Standard<br/>- Parquet files<br/>- 10:1 compression<br/>- Partitioned by month<br/>- Access: Athena for queries"]
+    end
+
+    subgraph "Cold Storage (7 years)"
+        Glacier["❄️ AWS S3 Glacier<br/>- Long-term compliance<br/>- Infrequent access<br/>- 7-year retention<br/>- Retrieval: 24-48 hours"]
+    end
+
+    subgraph "Backup & Recovery"
+        Snapshots["📸 EBS Snapshots<br/>(PostgreSQL)"]
+        BackupVault["🔐 AWS Backup Vault<br/>- Daily snapshots<br/>- 35-day retention<br/>- RTO: <5 minutes<br/>- RPO: <1 hour"]
+    end
+
+    Transaction --> Kafka
+    Kafka --> PostgreSQL
+    Kafka --> Redis
+
+    PostgreSQL -->|Daily Export<br/>90+ days old| S3Warm
+    S3Warm -->|Archive<br/>1+ years old| Glacier
+
+    PostgreSQL --> Snapshots
+    Snapshots --> BackupVault
+
+    style Transaction fill:#e3f2fd
+    style Kafka fill:#fff3e0
+    style PostgreSQL fill:#f3e5f5
+    style Redis fill:#e8f5e9
+    style S3Warm fill:#ffe0b2
+    style Glacier fill:#cfd8dc
+    style BackupVault fill:#fce4ec
+            </div>
+
+            <div class="key-points">
+                <h3>Storage Tiering & Retention:</h3>
+                <ul>
+                    <li><strong>Hot (90 days):</strong> PostgreSQL for fast queries and analyst searches</li>
+                    <li><strong>Warm (1 year):</strong> S3 Standard with Parquet compression for cost-effective storage</li>
+                    <li><strong>Cold (7 years):</strong> S3 Glacier for regulatory compliance (PCI-DSS, SOX requirements)</li>
+                    <li><strong>Cache Layers:</strong> Redis for feature caching (5-24hr TTL), Kafka for event replay (7-day TTL)</li>
+                    <li><strong>Backup Strategy:</strong> Daily snapshots with 35-day retention; RTO <5min, RPO <1 hour</li>
+                    <li><strong>Cost Optimization:</strong> Automatic archival reduces PostgreSQL costs ~70% after 90 days</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SECURITY ARCHITECTURE -->
+        <div class="diagram-section">
+            <h2>6. Defense-in-Depth Security Architecture</h2>
+            <p class="diagram-description">
+                Layered security model showing protection at every level from perimeter to data,
+                meeting PCI-DSS, SOX, and AML/CFT compliance requirements.
+            </p>
+
+            <div class="mermaid">
+graph TB
+    Internet["🌍 Internet<br/>(Untrusted)"]
+
+    subgraph "Layer 1: Perimeter Security"
+        DDoS["🛡️ AWS Shield<br/>(DDoS Protection)"]
+        WAF["🛡️ AWS WAF<br/>(Web Application<br/>Firewall)"]
+        SG["🔒 Security Groups<br/>(Stateful FW)"]
+    end
+
+    subgraph "Layer 2: API Gateway"
+        APIGateway["🚪 API Gateway<br/>- TLS 1.2+ enforced<br/>- API key auth<br/>- Request signing<br/>- Rate limiting"]
+    end
+
+    subgraph "Layer 3: Service Mesh"
+        Istio["🔐 Istio<br/>- mTLS (mutual TLS)<br/>- Service authorization<br/>- Certificate auto-rotation<br/>- Canary deployments"]
+    end
+
+    subgraph "Layer 4: Application"
+        App["📱 Microservices<br/>- Input validation<br/>- SQL injection prevention<br/>- CSRF protection<br/>- Authentication/AuthZ"]
+    end
+
+    subgraph "Layer 5: Data Security"
+        Transit["🔒 Encryption in Transit<br/>(TLS for all channels)"]
+        AtRest["🔒 Encryption at Rest<br/>(AWS KMS)<br/>- Database encryption<br/>- S3 encryption<br/>- EBS encryption"]
+        ColumnLevel["🔒 Column Encryption<br/>(Sensitive PII)"]
+    end
+
+    subgraph "Layer 6: Audit & Compliance"
+        CloudTrail["📋 AWS CloudTrail<br/>(API logging)"]
+        AuditLog["📋 Application Audit Log<br/>(Tamper-proof hash chain)"]
+        Monitoring["👁️ Security Monitoring<br/>(Kibana + Alerts)"]
+    end
+
+    Internet --> DDoS
+    DDoS --> WAF
+    WAF --> SG
+    SG --> APIGateway
+    APIGateway --> Istio
+    Istio --> App
+
+    App -->|Encrypt| Transit
+    App -->|Store Encrypted| AtRest
+    Transit & AtRest & ColumnLevel -->|Audit| CloudTrail
+    CloudTrail & AuditLog --> Monitoring
+
+    style Internet fill:#ffebee
+    style DDoS fill:#fff3e0
+    style WAF fill:#fff3e0
+    style SG fill:#fff3e0
+    style APIGateway fill:#fff9c4
+    style Istio fill:#f3e5f5
+    style App fill:#e3f2fd
+    style Transit fill:#c8e6c9
+    style AtRest fill:#c8e6c9
+    style ColumnLevel fill:#c8e6c9
+    style CloudTrail fill:#ffe0b2
+    style AuditLog fill:#ffe0b2
+    style Monitoring fill:#ffe0b2
+            </div>
+
+            <div class="key-points">
+                <h3>Security & Compliance Controls:</h3>
+                <ul>
+                    <li><strong>Perimeter (Layer 1):</strong> DDoS protection, WAF rules, security groups</li>
+                    <li><strong>API Gateway (Layer 2):</strong> TLS 1.2+ enforcement, API key auth, rate limiting</li>
+                    <li><strong>Service Mesh (Layer 3):</strong> mTLS between all services, automatic certificate rotation</li>
+                    <li><strong>Application (Layer 4):</strong> Input validation, injection prevention, RBAC</li>
+                    <li><strong>Data (Layer 5):</strong> Encryption in transit (TLS), at rest (KMS), column-level (PII)</li>
+                    <li><strong>Audit (Layer 6):</strong> CloudTrail logging, tamper-proof audit logs, continuous monitoring</li>
+                </ul>
+            </div>
+
+            <div class="key-points">
+                <h3>Compliance Alignment:</h3>
+                <ul>
+                    <li><strong>PCI-DSS:</strong> Secure network, encryption, access control, audit trails, testing</li>
+                    <li><strong>SOX:</strong> Change management, segregation of duties, availability monitoring, incident response</li>
+                    <li><strong>AML/CFT:</strong> 7-year transaction audit trail, replay capability, compliance reporting</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SCALABILITY & PERFORMANCE -->
+        <div class="diagram-section">
+            <h2>7. Auto-Scaling Strategy & Performance Targets</h2>
+            <p class="diagram-description">
+                Horizontal Pod Autoscaler configuration for each microservice showing trigger metrics,
+                scaling ranges, and performance targets.
+            </p>
+
+            <div class="mermaid">
+graph TB
+    subgraph "Fraud Detection Service"
+        FD_Metric["📊 Metric:<br/>Kafka Consumer Lag"]
+        FD_Scale["HPA Config:<br/>- Min: 5 replicas<br/>- Max: 20 replicas<br/>- Trigger: Lag > 1000<br/>- Scale-in: Lag < 100<br/>- CPU: 70% threshold"]
+        FD_Target["🎯 Target:<br/>- 1000 TPS baseline<br/>- 2000 TPS burst<br/>- <100ms inference<br/>- Kafka lag <10s"]
+        FD_Metric --> FD_Scale --> FD_Target
+    end
+
+    subgraph "Alert Service"
+        AS_Metric["📊 Metric:<br/>Request Rate"]
+        AS_Scale["HPA Config:<br/>- Min: 3 replicas<br/>- Max: 10 replicas<br/>- Trigger: >1000 req/s<br/>- Scale-in: <500 req/s"]
+        AS_Target["🎯 Target:<br/>- 10,000+ WebSocket<br/>connections/replica<br/>- <100ms alert delivery<br/>- <1% connection loss"]
+        AS_Metric --> AS_Scale --> AS_Target
+    end
+
+    subgraph "Transaction Ingestion"
+        TI_Metric["📊 Metric:<br/>CPU Utilization"]
+        TI_Scale["HPA Config:<br/>- Min: 3 replicas<br/>- Max: 10 replicas<br/>- Trigger: CPU > 70%<br/>- Scale-in: CPU < 30%"]
+        TI_Target["🎯 Target:<br/>- 1000 TPS<br/>- 50-100ms ingestion<br/>- Backpressure handling<br/>- Queueing depth <1s"]
+        TI_Metric --> TI_Scale --> TI_Target
+    end
+
+    subgraph "Frontend API"
+        FA_Metric["📊 Metric:<br/>HTTP Latency"]
+        FA_Scale["HPA Config:<br/>- Min: 3 replicas<br/>- Max: 10 replicas<br/>- Trigger: P95 > 500ms<br/>- Scale-in: P95 < 200ms"]
+        FA_Target["🎯 Target:<br/>- <1s search results<br/>- <100ms alert push<br/>- 1-min cache TTL<br/>- 10,000+ sessions"]
+        FA_Metric --> FA_Scale --> FA_Target
+    end
+
+    style FD_Target fill:#c8e6c9
+    style AS_Target fill:#c8e6c9
+    style TI_Target fill:#c8e6c9
+    style FA_Target fill:#c8e6c9
+            </div>
+
+            <div class="latency-info">
+                <strong>⚡ Performance Guarantees:</strong>
+                <ul>
+                    <li>System Availability: <strong>99.95%</strong> (22 min/month acceptable)</li>
+                    <li>Transaction P95 Latency: <strong>&lt;500ms</strong></li>
+                    <li>Alert Delivery: <strong>&lt;100ms</strong> (P99)</li>
+                    <li>Kafka Consumer Lag: <strong>&lt;10 seconds</strong></li>
+                    <li>Recovery Time (RTO): <strong>&lt;5 minutes</strong></li>
+                    <li>Recovery Point (RPO): <strong>Zero</strong> (no data loss)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div style="margin-top: 60px; padding-top: 20px; border-top: 2px solid #ddd; color: #666; text-align: center;">
+            <p><strong>Real-Time Financial Fraud Detection System</strong><br/>
+            Comprehensive Architecture Design • November 28, 2026</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+                Document: Diagrams & System Design<br/>
+                Technology: Kubernetes, Kafka, PostgreSQL, Redis, TensorFlow<br/>
+                Status: Architecture Design Phase
+            </p>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true
+            }
+        });
+        mermaid.contentLoaded();
+    </script>
+</body>
+</html>
