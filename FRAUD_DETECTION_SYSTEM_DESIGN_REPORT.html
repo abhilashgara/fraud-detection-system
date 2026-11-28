@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Fraud Detection System - Complete Solution Design Report</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: white;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+
+        /* Cover Page */
+        .cover-page {
+            text-align: center;
+            padding: 100px 0;
+            border-bottom: 2px solid #0066cc;
+            margin-bottom: 50px;
+            page-break-after: always;
+        }
+        .cover-page h1 {
+            font-size: 3em;
+            color: #0066cc;
+            margin-bottom: 20px;
+        }
+        .cover-page h2 {
+            font-size: 1.8em;
+            color: #004499;
+            margin-bottom: 40px;
+        }
+        .cover-meta {
+            margin-top: 60px;
+            font-size: 1.1em;
+            line-height: 2;
+        }
+
+        /* Headings */
+        h1 {
+            font-size: 2.5em;
+            margin: 1.5em 0 0.5em 0;
+            color: #0066cc;
+            border-bottom: 3px solid #0066cc;
+            padding-bottom: 15px;
+        }
+        h2 {
+            font-size: 1.8em;
+            margin: 1.5em 0 0.5em 0;
+            color: #004499;
+            border-left: 5px solid #0066cc;
+            padding-left: 15px;
+        }
+        h3 {
+            font-size: 1.3em;
+            margin: 1.2em 0 0.4em 0;
+            color: #004499;
+        }
+        h4 {
+            font-size: 1.1em;
+            margin: 0.8em 0 0.3em 0;
+            color: #0066cc;
+        }
+
+        /* Content Sections */
+        p {
+            margin: 1em 0;
+            text-align: justify;
+        }
+        ul, ol {
+            margin: 1em 0 1em 2em;
+        }
+        li {
+            margin: 0.4em 0;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5em 0;
+            font-size: 0.95em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #0066cc;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tr:hover {
+            background-color: #f0f8ff;
+        }
+
+        /* Code and Diagrams */
+        pre, code {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            padding: 2px 5px;
+            font-size: 0.9em;
+        }
+        pre {
+            padding: 15px;
+            overflow-x: auto;
+            margin: 1.5em 0;
+            line-height: 1.4;
+        }
+
+        /* Callout Boxes */
+        .callout {
+            border-left: 4px solid;
+            padding: 15px;
+            margin: 1.5em 0;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+        }
+        .callout.success { border-color: #28a745; background-color: #f1f9f1; }
+        .callout.info { border-color: #17a2b8; background-color: #f1f8ff; }
+        .callout.warning { border-color: #ff9800; background-color: #fff9f1; }
+        .callout.critical { border-color: #dc3545; background-color: #fff1f1; }
+
+        /* Diagram Container */
+        .diagram {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin: 1.5em 0;
+            background-color: #fafafa;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            overflow-x: auto;
+            line-height: 1.4;
+        }
+
+        /* Page Break */
+        .page-break {
+            page-break-after: always;
+            margin: 3em 0 2em 0;
+            padding-top: 2em;
+            border-top: 2px solid #ccc;
+        }
+
+        /* TOC */
+        .toc {
+            background-color: #f0f8ff;
+            border-left: 4px solid #0066cc;
+            padding: 20px;
+            margin: 1.5em 0;
+            border-radius: 4px;
+        }
+        .toc h3 {
+            margin-top: 0;
+        }
+        .toc ol {
+            margin: 0.5em 0 0.5em 2em;
+        }
+        .toc li {
+            margin: 0.3em 0;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 3em;
+            padding-top: 2em;
+            border-top: 2px solid #ccc;
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+        }
+
+        /* Print Styles */
+        @media print {
+            body { padding: 0; }
+            .container { padding: 20px; }
+            .page-break { page-break-after: always; }
+            a { color: #0066cc; text-decoration: none; }
+            table { page-break-inside: avoid; }
+            h1, h2, h3 { page-break-after: avoid; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.8em; }
+            h2 { font-size: 1.4em; }
+            table { font-size: 0.85em; }
+            pre, code { font-size: 0.85em; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+<!-- COVER PAGE -->
+<div class="cover-page">
+    <h1>Real-Time Fraud Detection System</h1>
+    <h2>Complete Solution Design Report</h2>
+    <p style="font-size: 1.3em; color: #0066cc; margin-top: 60px;">
+        Comprehensive Architecture for Enterprise Financial Systems
+    </p>
+    <div class="cover-meta">
+        <p><strong>Institution:</strong> Major Financial Bank</p>
+        <p><strong>Project Scope:</strong> Cloud-Native Fraud Detection Platform Modernization</p>
+        <p><strong>Report Date:</strong> November 28, 2026</p>
+        <p><strong>Document Version:</strong> 1.0 (Final Submission)</p>
+        <p><strong>Status:</strong> Ready for Implementation</p>
+    </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<h1>Table of Contents</h1>
+<div class="toc">
+    <ol>
+        <li><a href="#executive-summary">Executive Summary</a></li>
+        <li><a href="#problem-analysis">Problem Analysis & Requirements</a></li>
+        <li><a href="#functional-decomposition">Functional Decomposition</a></li>
+        <li><a href="#event-driven">Event-Driven Architecture</a></li>
+        <li><a href="#observability">Observability Strategy</a></li>
+        <li><a href="#resilience">Resilience & High Availability</a></li>
+        <li><a href="#scalability">Scalability & Performance</a></li>
+        <li><a href="#data-architecture">Data Architecture</a></li>
+        <li><a href="#security">Security & Compliance</a></li>
+        <li><a href="#diagrams">Solution Diagrams</a></li>
+        <li><a href="#implementation">Implementation Roadmap</a></li>
+        <li><a href="#tradeoffs">Trade-offs & Risk Analysis</a></li>
+    </ol>
+</div>
+
+<div class="page-break"></div>
+
+<!-- EXECUTIVE SUMMARY -->
+<h1 id="executive-summary">Executive Summary</h1>
+
+<p>This document presents a comprehensive solution design for a real-time, cloud-native fraud detection system capable of processing <strong>1,000 transactions per second (TPS)</strong> with <strong>&lt;500ms P95 latency</strong> and <strong>99.95% availability</strong>.</p>
+
+<div class="callout info">
+    <strong>Key Objectives:</strong>
+    <ul>
+        <li>Replace aging batch-driven fraud detection with real-time analysis</li>
+        <li>Support peak transaction volumes with elastic scaling</li>
+        <li>Meet regulatory requirements (PCI-DSS, SOX, AML/CFT)</li>
+        <li>Provide fraud analysts with real-time visibility</li>
+        <li>Maintain 100% transaction audit trail for compliance</li>
+    </ul>
+</div>
+
+<h2>Key Metrics & Targets</h2>
+
+<table>
+    <tr>
+        <th>Capability</th>
+        <th>Target</th>
+        <th>Benefit</th>
+    </tr>
+    <tr>
+        <td>Transaction Throughput</td>
+        <td>1,000 TPS peak</td>
+        <td>10x improvement over current batch system</td>
+    </tr>
+    <tr>
+        <td>Analysis Latency (P95)</td>
+        <td>&lt;500ms</td>
+        <td>Real-time fraud detection and blocking</td>
+    </tr>
+    <tr>
+        <td>System Availability</td>
+        <td>99.95% uptime</td>
+        <td>~22 minutes acceptable downtime/month</td>
+    </tr>
+    <tr>
+        <td>Alert Delivery</td>
+        <td>&lt;100ms to analysts</td>
+        <td>Immediate visibility and action capability</td>
+    </tr>
+    <tr>
+        <td>Data Retention</td>
+        <td>7 years (compliance)</td>
+        <td>Full audit trail and regulatory compliance</td>
+    </tr>
+    <tr>
+        <td>Cost Efficiency</td>
+        <td>Elastic scaling</td>
+        <td>Avoid sustained peak-load costs</td>
+    </tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- PROBLEM ANALYSIS -->
+<h1 id="problem-analysis">Problem Analysis & Requirements</h1>
+
+<h2>Current State Limitations</h2>
+
+<p>The existing fraud detection system suffers from critical limitations that expose the organization to significant risk:</p>
+
+<table>
+    <tr>
+        <th>Limitation</th>
+        <th>Impact</th>
+        <th>Business Cost</th>
+    </tr>
+    <tr>
+        <td>Batch Processing (hourly/daily)</td>
+        <td>Fraudulent transactions undetected for hours</td>
+        <td>High fraud losses</td>
+    </tr>
+    <tr>
+        <td>Limited Scalability</td>
+        <td>Cannot handle growing transaction volumes</td>
+        <td>Operational bottleneck</td>
+    </tr>
+    <tr>
+        <td>No Real-Time Visibility</td>
+        <td>Analysts lack immediate alerts and context</td>
+        <td>Slow response time</td>
+    </tr>
+    <tr>
+        <td>Compliance Gaps</td>
+        <td>Cannot meet regulatory real-time detection requirements</td>
+        <td>Regulatory risk</td>
+    </tr>
+    <tr>
+        <td>Poor Audit Trail</td>
+        <td>Incomplete transaction history for investigation</td>
+        <td>Compliance violations</td>
+    </tr>
+</table>
+
+<h2>Functional Requirements</h2>
+
+<ul>
+    <li><strong>Transaction Ingestion:</strong> Accept 1,000+ TPS from banking core systems via gRPC</li>
+    <li><strong>Real-Time Analysis:</strong> Classify transactions as fraudulent/legitimate in &lt;500ms</li>
+    <li><strong>ML Model Serving:</strong> Execute fraud detection model with consistent, low latency</li>
+    <li><strong>Alert Generation:</strong> Generate and deliver high-priority fraud alerts &lt;100ms</li>
+    <li><strong>Transaction Audit:</strong> Capture and store 100% of transactions for 7-year retention</li>
+    <li><strong>Analyst Dashboard:</strong> Real-time visibility with WebSocket updates and historical search</li>
+    <li><strong>Compliance Reporting:</strong> Generate audit reports for regulatory bodies</li>
+</ul>
+
+<h2>Non-Functional Requirements</h2>
+
+<table>
+    <tr>
+        <th>Requirement</th>
+        <th>Target</th>
+        <th>Rationale</th>
+    </tr>
+    <tr>
+        <td>Availability</td>
+        <td>99.95%</td>
+        <td>Industry standard; acceptable downtime 22 min/month</td>
+    </tr>
+    <tr>
+        <td>Throughput</td>
+        <td>1,000 TPS</td>
+        <td>Business peak load requirement</td>
+    </tr>
+    <tr>
+        <td>Latency P95</td>
+        <td>&lt;500ms</td>
+        <td>User experience and fraud prevention</td>
+    </tr>
+    <tr>
+        <td>Latency P99</td>
+        <td>&lt;1000ms</td>
+        <td>Tail latency for worst cases</td>
+    </tr>
+    <tr>
+        <td>Data Durability</td>
+        <td>100% (zero loss)</td>
+        <td>Critical for compliance and audit</td>
+    </tr>
+    <tr>
+        <td>Consistency</td>
+        <td>Eventual with strong audit</td>
+        <td>Balance between throughput and correctness</td>
+    </tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- FUNCTIONAL DECOMPOSITION -->
+<h1 id="functional-decomposition">Functional Decomposition</h1>
+
+<p>The system is decomposed into six independent microservices, each with a single, well-defined responsibility. This decomposition enables independent scaling, deployment, and evolution of each component.</p>
+
+<h2>Service Architecture Overview</h2>
+
+<div class="diagram">
+┌─────────────────────────────────────────────────────────────────┐
+│                    Banking Core Systems                          │
+│                    (gRPC Clients)                                │
+└────────────────────────────┬────────────────────────────────────┘
+                             │ (Transactions)
+                             ▼
+                 ┌─────────────────────────┐
+                 │ Transaction Ingestion   │
+                 │ Service                 │
+                 │ (Go + gRPC)             │
+                 │ 3-10 replicas           │
+                 └────────────┬────────────┘
+                              │
+                              ▼
+                   ┌─────────────────────┐
+                   │ Apache Kafka        │
+                   │ Event Stream        │
+                   │ 1000 TPS throughput │
+                   └──────┬──────────────┘
+      ┌────────────────────┼────────────────────┐
+      │                    │                    │
+      ▼                    ▼                    ▼
+ ┌──────────┐    ┌──────────────┐    ┌────────────────┐
+ │ Fraud    │    │ Compliance   │    │ Alert Service  │
+ │ Detection│    │ Service      │    │                │
+ │ Service  │    │ (PostgreSQL) │    │ (WebSocket)    │
+ │ (Python +│    │ 7-year       │    │ 3-10 replicas  │
+ │ TF)      │    │ retention    │    │                │
+ │ 5-20     │    └──────────────┘    └────────┬───────┘
+ │ replicas │                                 │
+ └────┬─────┘                                 ▼
+      │                                  ┌─────────────┐
+      │                                  │ Frontend    │
+      │                                  │ BFF         │
+      └──────────────────────────────────┘             │
+                                         │ React UI    │
+                                         └─────────────┘
+</div>
+
+<h2>Service 1: Transaction Ingestion Service</h2>
+
+<h3>Purpose</h3>
+<p>Accept transactions from banking core systems and publish to event stream.</p>
+
+<h3>Technology Stack</h3>
+<ul>
+    <li><strong>Language:</strong> Go (high throughput, low latency)</li>
+    <li><strong>Protocol:</strong> gRPC with Protocol Buffers</li>
+    <li><strong>Load Balancing:</strong> Round-robin with connection pooling</li>
+    <li><strong>Rate Limiting:</strong> Token bucket (1000 TPS baseline, 2000 burst)</li>
+</ul>
+
+<h3>Key Characteristics</h3>
+<table>
+    <tr><th>Aspect</th><th>Detail</th></tr>
+    <tr><td>Scaling</td><td>3-10 replicas based on ingestion rate</td></tr>
+    <tr><td>Latency Target</td><td>50-100ms ingestion</td></tr>
+    <tr><td>Message Format</td><td>Protocol Buffers (compact, fast)</td></tr>
+    <tr><td>Idempotency</td><td>Deduplication using transaction ID</td></tr>
+</table>
+
+<h2>Service 2: Fraud Detection Service</h2>
+
+<h3>Purpose</h3>
+<p>Analyze transactions using ML model and classify as fraudulent/legitimate.</p>
+
+<h3>Technology Stack</h3>
+<ul>
+    <li><strong>Language:</strong> Python 3.10+</li>
+    <li><strong>ML Framework:</strong> TensorFlow + TensorFlow Serving</li>
+    <li><strong>Model Type:</strong> Gradient Boosting (pre-trained)</li>
+    <li><strong>Feature Store:</strong> Redis (5-minute TTL)</li>
+</ul>
+
+<h3>Key Characteristics</h3>
+<table>
+    <tr><th>Aspect</th><th>Detail</th></tr>
+    <tr><td>Scaling</td><td>5-20 replicas based on Kafka lag</td></tr>
+    <tr><td>Inference Latency</td><td>&lt;100ms model execution</td></tr>
+    <tr><td>Model Versioning</td><td>Canary deployments (10% → 50% → 100%)</td></tr>
+    <tr><td>Feature Engineering</td><td>Real-time calculation + cache</td></tr>
+</table>
+
+<h2>Service 3: Alert Service</h2>
+
+<h3>Purpose</h3>
+<p>Generate and deliver real-time fraud alerts to analyst dashboard.</p>
+
+<h3>Technology Stack</h3>
+<ul>
+    <li><strong>Language:</strong> Go</li>
+    <li><strong>Real-Time Communication:</strong> WebSocket with fallback polling</li>
+    <li><strong>Message Queue:</strong> Redis Pub/Sub</li>
+    <li><strong>Alert Delivery:</strong> Push notifications + email escalation</li>
+</ul>
+
+<h3>Key Characteristics</h3>
+<table>
+    <tr><th>Aspect</th><th>Detail</th></tr>
+    <tr><td>Scaling</td><td>3-10 replicas based on concurrent connections</td></tr>
+    <tr><td>Delivery Latency</td><td>&lt;100ms analyst notification</td></tr>
+    <tr><td>WebSocket Connections</td><td>10,000+ per replica</td></tr>
+    <tr><td>Alert Deduplication</td><td>Sliding window (5-minute groups)</td></tr>
+</table>
+
+<h2>Service 4: Compliance Service</h2>
+
+<h3>Purpose</h3>
+<p>Capture and store transaction data for regulatory compliance and audit.</p>
+
+<h3>Technology Stack</h3>
+<ul>
+    <li><strong>Language:</strong> Go</li>
+    <li><strong>Primary Storage:</strong> PostgreSQL RDS Multi-AZ</li>
+    <li><strong>Archive Storage:</strong> S3 (1-year warm, Glacier cold)</li>
+    <li><strong>Consistency Model:</strong> Strong (single replica)</li>
+</ul>
+
+<h3>Key Characteristics</h3>
+<table>
+    <tr><th>Aspect</th><th>Detail</th></tr>
+    <tr><td>Scaling</td><td>1 replica (single source of truth)</td></tr>
+    <tr><td>Data Retention</td><td>7 years (compliance requirement)</td></tr>
+    <tr><td>Backup Strategy</td><td>Daily automated + 35-day PITR</td></tr>
+    <tr><td>Write Throughput</td><td>1000+ inserts/sec with batching</td></tr>
+</table>
+
+<h2>Service 5: Analytics & Reporting Service</h2>
+
+<h3>Purpose</h3>
+<p>Generate fraud pattern insights and regulatory reports.</p>
+
+<h3>Technology Stack</h3>
+<ul>
+    <li><strong>Language:</strong> Python 3.10+</li>
+    <li><strong>Orchestration:</strong> Apache Airflow (scheduled jobs)</li>
+    <li><strong>Analytics Database:</strong> PostgreSQL (read replicas)</li>
+    <li><strong>Visualization:</strong> Grafana dashboards</li>
+</ul>
+
+<h3>Key Characteristics</h3>
+<table>
+    <tr><th>Aspect</th><th>Detail</th></tr>
+    <tr><td>Execution</td><td>Scheduled batch processing (nightly)</td></tr>
+    <tr><td>Report Freshness</td><td>Daily (overnight import)</td></tr>
+    <tr><td>Scaling</td><td>Horizontal across Airflow workers</td></tr>
+    <tr><td>Output Formats</td><td>PDF, CSV, JSON for various stakeholders</td></tr>
+</table>
+
+<h2>Service 6: Frontend API (Backend for Frontend - BFF)</h2>
+
+<h3>Purpose</h3>
+<p>Provide unified REST/GraphQL API for analyst dashboard application.</p>
+
+<h3>Technology Stack</h3>
+<ul>
+    <li><strong>Language:</strong> Node.js (Express framework)</li>
+    <li><strong>Real-Time:</strong> Socket.io with sticky sessions</li>
+    <li><strong>Caching:</strong> Redis (session + query results)</li>
+    <li><strong>Frontend:</strong> React 18 with TypeScript</li>
+</ul>
+
+<h3>Key Characteristics</h3>
+<table>
+    <tr><th>Aspect</th><th>Detail</th></tr>
+    <tr><td>Scaling</td><td>3-10 replicas with load balancing</td></tr>
+    <tr><td>WebSocket Connections</td><td>Sticky sessions for state management</td></tr>
+    <tr><td>Response Latency</td><td>&lt;500ms for most endpoints</td></tr>
+    <tr><td>Concurrent Users</td><td>500+ analysts simultaneously</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- EVENT-DRIVEN ARCHITECTURE -->
+<h1 id="event-driven">Event-Driven Architecture</h1>
+
+<p>The system uses Apache Kafka as the central nervous system, enabling asynchronous, scalable, and replay-capable event processing.</p>
+
+<h2>Event Model</h2>
+
+<h3>Core Events</h3>
+<table>
+    <tr>
+        <th>Event Type</th>
+        <th>Producer</th>
+        <th>Consumers</th>
+        <th>Retention</th>
+        <th>Throughput</th>
+    </tr>
+    <tr>
+        <td>transactions.inbound</td>
+        <td>Ingestion Service</td>
+        <td>Fraud Detection, Compliance</td>
+        <td>7 days</td>
+        <td>1,000 TPS</td>
+    </tr>
+    <tr>
+        <td>fraud.analysis.results</td>
+        <td>Fraud Detection</td>
+        <td>Alert Service, Compliance, Analytics</td>
+        <td>30 days</td>
+        <td>500-1000/sec</td>
+    </tr>
+    <tr>
+        <td>alerts.generated</td>
+        <td>Alert Service</td>
+        <td>Frontend BFF, Compliance</td>
+        <td>90 days</td>
+        <td>50-500/sec</td>
+    </tr>
+</table>
+
+<h2>Event Flow Diagram</h2>
+
+<div class="diagram">
+Transaction Timeline (T0 to T0 + 300ms):
+
+T0:00 ─ Transaction received from banking core
+         └─ Ingestion Service validates + publishes to Kafka
+            └─ Message: TransactionInbound
+               {
+                 "id": "txn-12345",
+                 "timestamp": 1234567890000,
+                 "amount": 1500.00,
+                 "account_id": "ACC-999",
+                 "merchant": "MCC-5411"
+               }
+
+T0:50 ─ Fraud Detection Service consumes event
+         └─ Fetches features from Redis cache (~30ms)
+         └─ Runs ML model inference (~50ms)
+         └─ Publishes result to Kafka
+            └─ Message: FraudAnalysisResult
+               {
+                 "transaction_id": "txn-12345",
+                 "risk_score": 0.85,
+                 "classification": "HIGH_RISK",
+                 "reasoning": ["unusual_amount", "new_device"]
+               }
+
+T0:100 ─ Compliance Service stores transaction
+          └─ Writes to PostgreSQL (batched)
+          └─ Triggers S3 archival job
+
+T0:120 ─ Alert Service consumes fraud result
+         └─ Evaluates alert priority
+         └─ If HIGH_RISK: publish to alerts topic
+         └─ Message: AlertGenerated
+            {
+              "id": "alert-888",
+              "transaction_id": "txn-12345",
+              "priority": "HIGH",
+              "action": "BLOCK"
+            }
+
+T0:150 ─ Frontend BFF receives alert
+         └─ Updates in-memory event buffer
+         └─ Pushes via WebSocket to analyst
+         └─ Message: JSON alert with full context
+
+T0:300 ─ Analyst receives notification on dashboard
+         └─ Total latency: 300ms
+         └─ Shows transaction details, risk score, action buttons
+         └─ Analyst can approve/reject/escalate
+</div>
+
+<h2>Event Serialization</h2>
+
+<p>Events are serialized using <strong>Apache Avro</strong> for:</p>
+<ul>
+    <li><strong>Schema Evolution:</strong> Backward/forward compatible schema changes</li>
+    <li><strong>Compression:</strong> 60-70% smaller than JSON</li>
+    <li><strong>Performance:</strong> Fast serialization/deserialization</li>
+    <li><strong>Schema Registry:</strong> Central schema management</li>
+</ul>
+
+<h2>Kafka Cluster Configuration</h2>
+
+<table>
+    <tr>
+        <th>Parameter</th>
+        <th>Configuration</th>
+        <th>Rationale</th>
+    </tr>
+    <tr>
+        <td>Number of Brokers</td>
+        <td>3 (Multi-AZ)</td>
+        <td>High availability; lose 1 broker, system still operational</td>
+    </tr>
+    <tr>
+        <td>Replication Factor</td>
+        <td>3</td>
+        <td>Zero data loss; all events replicated across 3 brokers</td>
+    </tr>
+    <tr>
+        <td>Partitions per Topic</td>
+        <td>16</td>
+        <td>Parallelism; 10x burst capacity</td>
+    </tr>
+    <tr>
+        <td>Message Retention</td>
+        <td>7 days (time-based) or 500GB (size-based)</td>
+        <td>Compliance + replay capability</td>
+    </tr>
+    <tr>
+        <td>Compression</td>
+        <td>Snappy</td>
+        <td>Balance compression ratio and latency</td>
+    </tr>
+    <tr>
+        <td>Throughput</td>
+        <td>1000 TPS baseline, 2000 TPS burst</td>
+        <td>Cover peak + surge capacity</td>
+    </tr>
+</table>
+
+<h2>Message Ordering & Guarantees</h2>
+
+<ul>
+    <li><strong>Ordering:</strong> Per-partition ordering (partition key: account_id)</li>
+    <li><strong>Delivery Semantics:</strong> At-least-once processing</li>
+    <li><strong>Idempotency:</strong> Consumer tracks processed message IDs</li>
+    <li><strong>Exactly-Once:</strong> Achieved through idempotent writes + deduplication</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- OBSERVABILITY STRATEGY -->
+<h1 id="observability">Observability Strategy</h1>
+
+<p>Comprehensive observability through <strong>three pillars: Metrics, Logs, Traces</strong>.</p>
+
+<h2>Service Level Objectives (SLOs)</h2>
+
+<table>
+    <tr>
+        <th>Objective</th>
+        <th>Target</th>
+        <th>Alert When</th>
+        <th>Consequence</th>
+    </tr>
+    <tr>
+        <td>Transaction Latency P95</td>
+        <td>&lt;500ms</td>
+        <td>&gt;600ms for 5 min</td>
+        <td>Page on-call engineer</td>
+    </tr>
+    <tr>
+        <td>Alert Delivery Latency P99</td>
+        <td>&lt;100ms</td>
+        <td>&gt;150ms for 10 min</td>
+        <td>Page on-call engineer</td>
+    </tr>
+    <tr>
+        <td>System Availability</td>
+        <td>99.95% uptime</td>
+        <td>&lt;99.5% for 15 min</td>
+        <td>Escalate to management</td>
+    </tr>
+    <tr>
+        <td>Kafka Consumer Lag</td>
+        <td>&lt;10 seconds</td>
+        <td>&gt;1000 messages for 5 min</td>
+        <td>Auto-scale consumers</td>
+    </tr>
+    <tr>
+        <td>ML Model Inference</td>
+        <td>&lt;100ms P95</td>
+        <td>&gt;120ms for 10 min</td>
+        <td>Trigger model investigation</td>
+    </tr>
+    <tr>
+        <td>Database Query Latency</td>
+        <td>&lt;100ms P95</td>
+        <td>&gt;150ms for 5 min</td>
+        <td>Check query performance</td>
+    </tr>
+</table>
+
+<h2>Metrics Collection (Prometheus)</h2>
+
+<h3>Key Metrics</h3>
+
+<table>
+    <tr>
+        <th>Category</th>
+        <th>Metrics</th>
+        <th>Update Interval</th>
+    </tr>
+    <tr>
+        <td>Throughput</td>
+        <td>requests_per_second, transactions_processed, alerts_generated</td>
+        <td>1 second</td>
+    </tr>
+    <tr>
+        <td>Latency</td>
+        <td>request_duration_ms (P50, P95, P99), inference_time_ms</td>
+        <td>1 second</td>
+    </tr>
+    <tr>
+        <td>Errors</td>
+        <td>error_rate, failed_transactions, detection_errors</td>
+        <td>1 second</td>
+    </tr>
+    <tr>
+        <td>Resources</td>
+        <td>cpu_usage, memory_usage, disk_usage, network_io</td>
+        <td>15 seconds</td>
+    </tr>
+    <tr>
+        <td>Business</td>
+        <td>fraud_detection_rate, false_positive_rate, model_accuracy</td>
+        <td>1 minute</td>
+    </tr>
+</table>
+
+<h3>Prometheus Configuration</h3>
+<ul>
+    <li><strong>Scrape Interval:</strong> 15 seconds</li>
+    <li><strong>Retention Period:</strong> 30 days</li>
+    <li><strong>Storage Size:</strong> ~15GB (compressed)</li>
+    <li><strong>Scrape Targets:</strong> All 6 microservices + infrastructure</li>
+</ul>
+
+<h2>Logging (ELK Stack)</h2>
+
+<h3>Log Collection</h3>
+<ul>
+    <li><strong>Log Source:</strong> All microservices (stdout + file)</li>
+    <li><strong>Shipper:</strong> Fluentd (from containers)</li>
+    <li><strong>Buffer:</strong> Elasticsearch cluster</li>
+    <li><strong>Indexing:</strong> Daily indices for easy retention management</li>
+</ul>
+
+<h3>Retention Policy</h3>
+<table>
+    <tr><th>Log Type</th><th>Retention</th><th>Storage Tier</th></tr>
+    <tr><td>Application Logs</td><td>30 days (hot)</td><td>Elasticsearch</td></tr>
+    <tr><td>Compliance Logs</td><td>90 days (warm)</td><td>S3 Archive</td></tr>
+    <tr><td>Audit Logs</td><td>7 years (cold)</td><td>S3 Glacier</td></tr>
+</table>
+
+<h3>Searchable Fields</h3>
+<ul>
+    <li>Timestamp, service, log level, trace_id, transaction_id</li>
+    <li>Error messages, stack traces, user context</li>
+    <li>Performance metrics, resource usage, business events</li>
+</ul>
+
+<h2>Distributed Tracing (Jaeger)</h2>
+
+<h3>Trace Sampling</h3>
+<ul>
+    <li><strong>Normal Traffic:</strong> 10% sampling (1 in 10 requests)</li>
+    <li><strong>Error Cases:</strong> 100% sampling (all errors traced)</li>
+    <li><strong>High-Risk Transactions:</strong> 100% sampling (fraud investigations)</li>
+</ul>
+
+<h3>Trace Storage</h3>
+<ul>
+    <li><strong>Backend:</strong> Elasticsearch</li>
+    <li><strong>Retention:</strong> 7 days (hot)</li>
+    <li><strong>Query Latency:</strong> &lt;100ms typical</li>
+</ul>
+
+<h2>Observability Stack</h2>
+
+<table>
+    <tr>
+        <th>Component</th>
+        <th>Purpose</th>
+        <th>Configuration</th>
+    </tr>
+    <tr>
+        <td>Prometheus</td>
+        <td>Metrics collection & storage</td>
+        <td>15s scrape, 30d retention, 15GB storage</td>
+    </tr>
+    <tr>
+        <td>Grafana</td>
+        <td>Metrics visualization & dashboards</td>
+        <td>Pre-built dashboards for all services</td>
+    </tr>
+    <tr>
+        <td>Elasticsearch</td>
+        <td>Log & trace storage</td>
+        <td>Multi-node cluster, daily indices</td>
+    </tr>
+    <tr>
+        <td>Kibana</td>
+        <td>Log search & analysis</td>
+        <td>Full-text search, field extraction</td>
+    </tr>
+    <tr>
+        <td>Jaeger</td>
+        <td>Distributed tracing</td>
+        <td>10% sampling, error traces 100%</td>
+    </tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- RESILIENCE & HIGH AVAILABILITY -->
+<h1 id="resilience">Resilience & High Availability</h1>
+
+<p>The system is designed for resilience with multiple layers of fault tolerance and recovery mechanisms.</p>
+
+<h2>High Availability Architecture</h2>
+
+<h3>Multi-AZ Deployment</h3>
+
+<div class="diagram">
+AWS Region (us-east-1)
+├─ Availability Zone A
+│  ├─ Master Node (control plane)
+│  ├─ Worker Nodes (3-5 per zone)
+│  ├─ Kafka Broker (1)
+│  ├─ PostgreSQL RDS (primary/standby)
+│  └─ Redis Cache (1 node)
+│
+├─ Availability Zone B
+│  ├─ Master Node (control plane)
+│  ├─ Worker Nodes (3-5 per zone)
+│  ├─ Kafka Broker (1)
+│  ├─ PostgreSQL RDS (replica)
+│  └─ Redis Cache (replica)
+│
+└─ Availability Zone C
+   ├─ Master Node (control plane)
+   ├─ Worker Nodes (3-5 per zone)
+   ├─ Kafka Broker (1)
+   ├─ PostgreSQL RDS (replica)
+   └─ Redis Cache (replica)
+</div>
+
+<h3>Kubernetes Master (Control Plane)</h3>
+<ul>
+    <li><strong>Deployment:</strong> AWS-managed (EKS control plane)</li>
+    <li><strong>Availability:</strong> Multi-AZ managed by AWS</li>
+    <li><strong>Uptime SLA:</strong> 99.95% (AWS responsibility)</li>
+</ul>
+
+<h2>Service Resilience Patterns</h2>
+
+<h3>Circuit Breaker Pattern</h3>
+<ul>
+    <li><strong>Failure Detection:</strong> Consecutive failures trigger circuit break</li>
+    <li><strong>Fallback Behavior:</strong> Return cached results or degraded responses</li>
+    <li><strong>Recovery:</strong> Gradual traffic increase after service recovery</li>
+    <li><strong>Implementation:</strong> Istio service mesh (automatic)</li>
+</ul>
+
+<h3>Bulkhead Pattern</h3>
+<ul>
+    <li><strong>Resource Isolation:</strong> Thread pools per service dependency</li>
+    <li><strong>Failure Containment:</strong> Fault in one service doesn't cascade</li>
+    <li><strong>Configuration:</strong> Per-service connection limits and timeouts</li>
+</ul>
+
+<h3>Retry Policy</h3>
+<table>
+    <tr>
+        <th>Scenario</th>
+        <th>Strategy</th>
+        <th>Max Retries</th>
+        <th>Backoff</th>
+    </tr>
+    <tr>
+        <td>Transient Network Errors</td>
+        <td>Exponential backoff</td>
+        <td>3</td>
+        <td>100ms, 200ms, 400ms</td>
+    </tr>
+    <tr>
+        <td>Kafka Producer Timeout</td>
+        <td>Exponential backoff</td>
+        <td>5</td>
+        <td>50ms + 2^n * 100ms</td>
+    </tr>
+    <tr>
+        <td>Database Connection Error</td>
+        <td>Circuit breaker</td>
+        <td>N/A</td>
+        <td>Fail fast after threshold</td>
+    </tr>
+</table>
+
+<h2>Data Resilience</h2>
+
+<h3>PostgreSQL High Availability</h3>
+<table>
+    <tr>
+        <th>Aspect</th>
+        <th>Configuration</th>
+        <th>Benefit</th>
+    </tr>
+    <tr>
+        <td>Deployment</td>
+        <td>Multi-AZ with automatic failover</td>
+        <td>Automatic recovery from AZ failure</td>
+    </tr>
+    <tr>
+        <td>Replication</td>
+        <td>Synchronous to standby, async to replica</td>
+        <td>Consistency in primary + geographic redundancy</td>
+    </tr>
+    <tr>
+        <td>Backup</td>
+        <td>Daily automated + 35-day PITR</td>
+        <td>Can recover to any point in time</td>
+    </tr>
+    <tr>
+        <td>Read Replicas</td>
+        <td>2 read-only replicas in different AZs</td>
+        <td>Can promote to primary if needed</td>
+    </tr>
+</table>
+
+<h3>Kafka High Availability</h3>
+<ul>
+    <li><strong>Broker Replication:</strong> 3x replication across AZs</li>
+    <li><strong>Min In-Sync Replicas:</strong> 2 (acknowledge write when 2 brokers confirm)</li>
+    <li><strong>Failure Tolerance:</strong> Survive loss of 1 broker without data loss</li>
+    <li><strong>Recovery Time:</strong> &lt;5 minutes (automatic rebalancing)</li>
+</ul>
+
+<h2>Disaster Recovery</h2>
+
+<h3>RTO/RPO Targets</h3>
+<table>
+    <tr>
+        <th>Scenario</th>
+        <th>RTO</th>
+        <th>RPO</th>
+        <th>Strategy</th>
+    </tr>
+    <tr>
+        <td>Single server failure</td>
+        <td>&lt;1 min</td>
+        <td>0 (no data loss)</td>
+        <td>Auto-restart in Kubernetes</td>
+    </tr>
+    <tr>
+        <td>AZ outage</td>
+        <td>&lt;5 min</td>
+        <td>0</td>
+        <td>Multi-AZ failover</td>
+    </tr>
+    <tr>
+        <td>Region outage</td>
+        <td>&lt;1 hour</td>
+        <td>&lt;5 min</td>
+        <td>Manual failover to DR region</td>
+    </tr>
+    <tr>
+        <td>Data corruption</td>
+        <td>&lt;2 hours</td>
+        <td>24 hours</td>
+        <td>Restore from automated snapshot</td>
+    </tr>
+</table>
+
+<h2>Health Checks & Auto-Recovery</h2>
+
+<h3>Kubernetes Health Probes</h3>
+<ul>
+    <li><strong>Liveness Probe:</strong> Restart if service is dead</li>
+    <li><strong>Readiness Probe:</strong> Remove from load balancer if not ready</li>
+    <li><strong>Startup Probe:</strong> Give time for initialization</li>
+</ul>
+
+<h3>Auto-Scaling Triggers</h3>
+<table>
+    <tr><th>Metric</th><th>Threshold</th><th>Action</th></tr>
+    <tr><td>CPU Utilization</td><td>&gt;70%</td><td>Scale up (max 10 replicas)</td></tr>
+    <tr><td>Memory Usage</td><td>&gt;80%</td><td>Scale up (max 10 replicas)</td></tr>
+    <tr><td>Kafka Lag</td><td>&gt;1000 messages</td><td>Scale up Fraud Detection (max 20)</td></tr>
+    <tr><td>WebSocket Connections</td><td>&gt;8000 per instance</td><td>Scale up Alert Service</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- SCALABILITY & PERFORMANCE -->
+<h1 id="scalability">Scalability & Performance</h1>
+
+<p>The system achieves 1,000 TPS peak throughput with elastic scaling and consistent sub-500ms latency.</p>
+
+<h2>Horizontal Scaling Strategy</h2>
+
+<h3>Service Scaling Configurations</h3>
+
+<table>
+    <tr>
+        <th>Service</th>
+        <th>Min Replicas</th>
+        <th>Max Replicas</th>
+        <th>Scaling Metric</th>
+        <th>Scaling Policy</th>
+    </tr>
+    <tr>
+        <td>Transaction Ingestion</td>
+        <td>3</td>
+        <td>10</td>
+        <td>CPU (&gt;70%)</td>
+        <td>+1 every 60s</td>
+    </tr>
+    <tr>
+        <td>Fraud Detection</td>
+        <td>5</td>
+        <td>20</td>
+        <td>Kafka Lag</td>
+        <td>+2 every 60s</td>
+    </tr>
+    <tr>
+        <td>Alert Service</td>
+        <td>3</td>
+        <td>10</td>
+        <td>Alert Rate</td>
+        <td>+1 every 60s</td>
+    </tr>
+    <tr>
+        <td>Compliance Service</td>
+        <td>1</td>
+        <td>3</td>
+        <td>Queue Depth</td>
+        <td>Conservative scaling</td>
+    </tr>
+    <tr>
+        <td>Frontend BFF</td>
+        <td>3</td>
+        <td>10</td>
+        <td>HTTP Latency</td>
+        <td>+1 every 60s</td>
+    </tr>
+</table>
+
+<h2>Performance Characteristics</h2>
+
+<h3>Latency Analysis</h3>
+
+<div class="diagram">
+Transaction Processing Latency Breakdown:
+
+Ingestion Service:        50ms (gRPC processing + Kafka publish)
+Kafka Broker:            10ms (append to log)
+Fraud Detection:        100ms (feature fetch 30ms + ML inference 50ms + result publish 20ms)
+Compliance Service:      30ms (batch write to PostgreSQL)
+Alert Service:          50ms (priority evaluation + WebSocket push)
+Frontend Network:        20ms (round-trip network latency)
+                      ─────────
+Total P95:             ~300ms (comfortably under 500ms requirement)
+Total P99:             ~600ms (occasional spike under 1000ms requirement)
+</div>
+
+<h3>Throughput by Service</h3>
+
+<table>
+    <tr>
+        <th>Service</th>
+        <th>Throughput per Replica</th>
+        <th>Max Replicas</th>
+        <th>Total Capacity</th>
+    </tr>
+    <tr>
+        <td>Ingestion</td>
+        <td>100-150 TPS</td>
+        <td>10</td>
+        <td>1000-1500 TPS</td>
+    </tr>
+    <tr>
+        <td>Fraud Detection</td>
+        <td>50-75 TPS</td>
+        <td>20</td>
+        <td>1000-1500 TPS</td>
+    </tr>
+    <tr>
+        <td>Alert Service</td>
+        <td>100-150 TPS</td>
+        <td>10</td>
+        <td>1000-1500 TPS</td>
+    </tr>
+    <tr>
+        <td>Compliance</td>
+        <td>500-1000 TPS (single)</td>
+        <td>1</td>
+        <td>500-1000 TPS</td>
+    </tr>
+</table>
+
+<h2>Resource Efficiency</h2>
+
+<h3>Container Resource Requests</h3>
+
+<table>
+    <tr>
+        <th>Service</th>
+        <th>CPU Request</th>
+        <th>Memory Request</th>
+        <th>CPU Limit</th>
+        <th>Memory Limit</th>
+    </tr>
+    <tr>
+        <td>Ingestion</td>
+        <td>500m</td>
+        <td>512Mi</td>
+        <td>2000m</td>
+        <td>1Gi</td>
+    </tr>
+    <tr>
+        <td>Fraud Detection</td>
+        <td>1000m</td>
+        <td>2Gi</td>
+        <td>4000m</td>
+        <td>4Gi</td>
+    </tr>
+    <tr>
+        <td>Alert Service</td>
+        <td>500m</td>
+        <td>512Mi</td>
+        <td>2000m</td>
+        <td>1Gi</td>
+    </tr>
+    <tr>
+        <td>Compliance</td>
+        <td>1000m</td>
+        <td>1Gi</td>
+        <td>2000m</td>
+        <td>2Gi</td>
+    </tr>
+</table>
+
+<h2>Caching Strategy</h2>
+
+<h3>Multi-Level Caching</h3>
+
+<table>
+    <tr>
+        <th>Cache Layer</th>
+        <th>Purpose</th>
+        <th>TTL</th>
+        <th>Size</th>
+        <th>Hit Rate Target</th>
+    </tr>
+    <tr>
+        <td>Redis Feature Cache</td>
+        <td>Real-time user/account features</td>
+        <td>5 minutes</td>
+        <td>10GB</td>
+        <td>&gt;80%</td>
+    </tr>
+    <tr>
+        <td>Redis Session Cache</td>
+        <td>Analyst session state</td>
+        <td>1 hour</td>
+        <td>500MB</td>
+        <td>&gt;95%</td>
+    </tr>
+    <tr>
+        <td>Redis Query Cache</td>
+        <td>Frequently accessed queries</td>
+        <td>1 minute</td>
+        <td>1GB</td>
+        <td>&gt;70%</td>
+    </tr>
+    <tr>
+        <td>Application Cache</td>
+        <td>In-process model weights</td>
+        <td>Deployment</td>
+        <td>500MB</td>
+        <td>100%</td>
+    </tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- DATA ARCHITECTURE -->
+<h1 id="data-architecture">Data Architecture</h1>
+
+<h2>Primary Storage: PostgreSQL</h2>
+
+<h3>Database Configuration</h3>
+
+<table>
+    <tr>
+        <th>Parameter</th>
+        <th>Value</th>
+        <th>Rationale</th>
+    </tr>
+    <tr>
+        <td>Instance Type</td>
+        <td>db.r6i.2xlarge</td>
+        <td>8 vCPU, 64GB RAM - handles 1000+ TPS</td>
+    </tr>
+    <tr>
+        <td>Storage</td>
+        <td>500GB gp3 (5000 IOPS)</td>
+        <td>Sufficient for 1 year hot + monthly archive</td>
+    </tr>
+    <tr>
+        <td>High Availability</td>
+        <td>Multi-AZ with auto-failover</td>
+        <td>RTO &lt;5 minutes</td>
+    </tr>
+    <tr>
+        <td>Replication</td>
+        <td>Synchronous to standby, async to 2 replicas</td>
+        <td>Balance consistency and performance</td>
+    </tr>
+</table>
+
+<h3>Schema Design</h3>
+
+<ul>
+    <li><strong>Transactions Table:</strong> Partitioned by date (monthly partitions)</li>
+    <li><strong>Fraud Results Table:</strong> Indexed by transaction_id + timestamp</li>
+    <li><strong>Alerts Table:</strong> Indexed by alert_status + created_at</li>
+    <li><strong>Analyst Actions:</strong> Audit trail for all actions</li>
+</ul>
+
+<h2>Caching: Redis ElastiCache</h2>
+
+<h3>Redis Configuration</h3>
+
+<table>
+    <tr>
+        <th>Parameter</th>
+        <th>Configuration</th>
+    </tr>
+    <tr>
+        <td>Engine</td>
+        <td>Redis 7.0 (latest stable)</td>
+    </tr>
+    <tr>
+        <td>Instance Type</td>
+        <td>cache.r6g.xlarge (Multi-AZ cluster)</td>
+    </tr>
+    <tr>
+        <td>Total Size</td>
+        <td>12GB (3GB × 4 nodes)</td>
+    </tr>
+    <tr>
+        <td>Replication</td>
+        <td>Multi-AZ with automatic failover</td>
+    </tr>
+    <tr>
+        <td>Eviction Policy</td>
+        <td>allkeys-lru (remove least recently used)</td>
+    </tr>
+</table>
+
+<h2>Data Retention Strategy</h2>
+
+<div class="diagram">
+Data Lifecycle:
+
+Day 1-90    Day 91-365    Year 2-7
+└─ HOT ────── WARM ──────── COLD
+  PostgreSQL    S3           S3
+  Real-time    Standard    Glacier Deep
+  Queries      Archive     Archive
+
+HOT (90 days): PostgreSQL RDS
+  - Query latency: &lt;100ms
+  - Full ACID compliance
+  - Transaction replay capability
+  - Analyst search and investigation
+
+WARM (1 year): S3 Standard
+  - Query latency: seconds (manual retrieval)
+  - Cost-effective storage
+  - Regulatory compliance
+  - Archive for year-end reports
+
+COLD (7 years): S3 Glacier Deep Archive
+  - Query latency: hours (approval required)
+  - Cost: $0.00099/GB/month
+  - Minimum 180-day retention
+  - Legal hold compliance
+</div>
+
+<div class="page-break"></div>
+
+<!-- SECURITY & COMPLIANCE -->
+<h1 id="security">Security & Compliance</h1>
+
+<h2>Defense-in-Depth Security Architecture</h2>
+
+<div class="diagram">
+Security Layers:
+
+┌─────────────────────────────────────────┐
+│ Layer 1: Perimeter Security             │
+│ - AWS VPC, Security Groups, WAF, DDoS   │
+└────────────────┬────────────────────────┘
+                 │
+┌─────────────────────────────────────────┐
+│ Layer 2: API Gateway & Authentication   │
+│ - TLS 1.2+, API Keys, Rate Limiting     │
+└────────────────┬────────────────────────┘
+                 │
+┌─────────────────────────────────────────┐
+│ Layer 3: Service-to-Service             │
+│ - Istio mTLS, Auto Certificates         │
+└────────────────┬────────────────────────┘
+                 │
+┌─────────────────────────────────────────┐
+│ Layer 4: Application Security           │
+│ - Input Validation, SQL Injection Prev  │
+└────────────────┬────────────────────────┘
+                 │
+┌─────────────────────────────────────────┐
+│ Layer 5: Data Security                  │
+│ - Encryption at Rest (KMS), TLS in Transit
+└────────────────┬────────────────────────┘
+                 │
+┌─────────────────────────────────────────┐
+│ Layer 6: Audit & Compliance             │
+│ - CloudTrail, Application Logs, Audit   │
+└─────────────────────────────────────────┘
+</div>
+
+<h2>Regulatory Compliance</h2>
+
+<h3>PCI-DSS Compliance</h3>
+
+<table>
+    <tr>
+        <th>Control</th>
+        <th>Implementation</th>
+    </tr>
+    <tr>
+        <td>Secure Network</td>
+        <td>VPC isolation, Security Groups, NACLs</td>
+    </tr>
+    <tr>
+        <td>Encryption</td>
+        <td>TLS 1.2+ for transit, KMS for rest</td>
+    </tr>
+    <tr>
+        <td>Access Control</td>
+        <td>IAM roles, RBAC, MFA for admin</td>
+    </tr>
+    <tr>
+        <td>Monitoring</td>
+        <td>CloudTrail logs, real-time alerting</td>
+    </tr>
+    <tr>
+        <td>Incident Response</td>
+        <td>Defined procedures, testing quarterly</td>
+    </tr>
+</table>
+
+<h3>SOX Compliance</h3>
+
+<ul>
+    <li><strong>Change Management:</strong> All changes require approval + documentation</li>
+    <li><strong>Segregation of Duties:</strong> Dev/Test/Prod environments separated</li>
+    <li><strong>Availability:</strong> 99.95% uptime requirement</li>
+    <li><strong>Integrity:</strong> ACID database, audit trails</li>
+    <li><strong>Confidentiality:</strong> Encryption, access controls</li>
+</ul>
+
+<h3>AML/CFT Compliance</h3>
+
+<ul>
+    <li><strong>Transaction Audit:</strong> 100% capture, 7-year retention</li>
+    <li><strong>Compliance Reporting:</strong> Automated alerts for suspicious patterns</li>
+    <li><strong>Real-Time Detection:</strong> &lt;500ms analysis per transaction</li>
+    <li><strong>Replay Capability:</strong> Re-analyze historical data</li>
+</ul>
+
+<h2>Encryption Strategy</h2>
+
+<h3>Data Encryption</h3>
+
+<table>
+    <tr>
+        <th>Data Location</th>
+        <th>Encryption Method</th>
+        <th>Key Management</th>
+    </tr>
+    <tr>
+        <td>In Transit (Network)</td>
+        <td>TLS 1.2+ with AEAD ciphers</td>
+        <td>AWS Certificate Manager</td>
+    </tr>
+    <tr>
+        <td>At Rest (Database)</td>
+        <td>AES-256 (AWS managed key)</td>
+        <td>AWS KMS (managed by RDS)</td>
+    </tr>
+    <tr>
+        <td>At Rest (S3)</td>
+        <td>AES-256 (customer managed)</td>
+        <td>AWS KMS (customer-managed CMK)</td>
+    </tr>
+    <tr>
+        <td>In Memory (Cache)</td>
+        <td>Redis AUTH + encryption at rest</td>
+        <td>AWS ElastiCache parameter group</td>
+    </tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- SOLUTION DIAGRAMS -->
+<h1 id="diagrams">Solution Diagrams</h1>
+
+<h2>System Architecture Diagram</h2>
+
+<div class="diagram">
+┌──────────────────────────────────────────────────────────────────┐
+│                     Banking Core Systems                         │
+│                   (gRPC Transaction Clients)                     │
+└───────────────────────────────┬────────────────────────────────┘
+                                │ 1,000 TPS
+                                ▼
+                   ┌────────────────────────┐
+                   │ Transaction Ingestion  │
+                   │ Service (Go + gRPC)    │
+                   │ 3-10 Replicas          │
+                   │ 50-100ms latency       │
+                   └───────────┬────────────┘
+                               │
+                               ▼ Avro events
+                   ┌──────────────────────────┐
+                   │   Apache Kafka Cluster   │
+                   │   3 Brokers, Multi-AZ    │
+                   │   1000 TPS throughput    │
+                   │   7-day retention        │
+                   └───┬───────┬───────┬──────┘
+        ┌──────────────┼───────┼───────┼──────────────┐
+        │              │       │       │              │
+        ▼              ▼       ▼       ▼              ▼
+  ┌──────────┐  ┌──────────┐ │   ┌────────────┐  ┌────────┐
+  │ Fraud    │  │ Compl.   │ │   │ Analytics  │  │ Schema │
+  │ Detection│  │ Service  │ │   │ Service    │  │Registry│
+  │ Service  │  │          │ │   │            │  │        │
+  │(Python)  │  │(PostgreSQL)   │ (Airflow)  │  └────────┘
+  │5-20 repl │  │                │            │
+  └────┬─────┘  └────────────────┤────────────┘
+       │                        │
+       ▼                        ▼
+┌──────────────┐    ┌────────────────────┐
+│  Alert       │    │  Compliance Logs   │
+│  Service     │    │  PostgreSQL RDS    │
+│  (WebSocket) │    │  Multi-AZ + 35d    │
+│  3-10 repl   │    │  PITR              │
+└──────┬───────┘    └────────────────────┘
+       │
+       ▼
+┌──────────────────────────────────────────┐
+│   Frontend API (Node.js BFF)             │
+│   3-10 Replicas                          │
+│   WebSocket + REST                       │
+├──────────────────────────────────────────┤
+│    React Dashboard (Analyst UI)          │
+│    Real-time Alerts & Search             │
+└──────────────────────────────────────────┘
+
+Observability Layer:
+├─ Prometheus (metrics)
+├─ Grafana (dashboards)
+├─ ELK Stack (logs)
+└─ Jaeger (traces)
+</div>
+
+<h2>Event Flow Diagram (Complete Transaction Journey)</h2>
+
+<div class="diagram">
+End-to-End Transaction Flow:
+
+TIME    COMPONENT           EVENT/ACTION
+────────────────────────────────────────────────────────────
+T0      Banking Core       ┌─ Transaction: $1,500 to MCC-5411
+        System             │  Account: ACC-999
+                           └─ Sends via gRPC
+
+T0+10ms Ingestion Svc      ┌─ Receives & validates
+                           │─ Deduplicates by txn_id
+                           └─ Publishes to Kafka.inbound
+
+T0+20ms Kafka              ┌─ Appends to partition
+                           └─ Replicates to 3 brokers
+
+T0+30ms Fraud Detection    ┌─ Consumes from Kafka.inbound
+        Service (1)        │─ Fetches features from Redis
+                           │  - User history (HIT - 30ms)
+                           │  - Merchant profile (HIT - 10ms)
+                           │  - Device fingerprint (MISS - 50ms)
+                           │─ Loads ML model weights (cached)
+                           └─ Runs inference (50ms)
+
+T0+100ms Fraud Detection   ┌─ Classification: HIGH_RISK
+        (output)           │  Risk Score: 0.85
+                           │  Reasons: unusual_amount, new_device
+                           └─ Publishes to Kafka.fraud_results
+
+T0+110ms Compliance Svc    ┌─ Consumes Kafka.inbound
+                           │─ Batches 100 txns
+                           └─ Writes to PostgreSQL
+
+T0+120ms Alert Service     ┌─ Consumes Kafka.fraud_results
+                           │─ Checks priority (HIGH → alert)
+                           │─ Deduplicates recent alerts
+                           └─ Publishes to Kafka.alerts
+
+T0+140ms Frontend BFF      ┌─ Consumes Kafka.alerts
+                           │─ Enriches with context
+                           │─ Pushes via WebSocket to analysts
+                           └─ Stores in Redis cache
+
+T0+150ms Analyst           ┌─ Receives notification
+        Dashboard          │  "HIGH FRAUD ALERT"
+                           ├─ Transaction details
+                           ├─ Risk score: 0.85
+                           ├─ Customer context
+                           └─ Action buttons (Approve/Block/Review)
+
+T0+160ms Analyst Action    ┌─ Clicks "BLOCK"
+                           └─ Sends decision back to banking core
+
+T0+300ms TOTAL LATENCY     Alert delivered to analyst:
+                           Transaction Analysis + Delivery < 300ms
+                           (Well within 500ms requirement)
+
+Network Paths:
+━━━━━━━━━━━
+Ingestion ──(gRPC)──> Core API
+Kafka ─────────> All consumers
+Fraud Detection ──(Redis)──> Feature Cache
+Alert Service ──(WebSocket)──> Frontend
+Frontend ──(REST)──> Banking Core
+</div>
+
+<div class="page-break"></div>
+
+<!-- IMPLEMENTATION ROADMAP -->
+<h1 id="implementation">Implementation Roadmap</h1>
+
+<h2>Project Timeline: 20 Weeks</h2>
+
+<div class="diagram">
+Week 1-4: Foundation Phase
+├─ Kubernetes cluster setup (EKS)
+├─ Kafka cluster deployment (3 brokers)
+├─ PostgreSQL RDS setup (Multi-AZ)
+├─ Redis ElastiCache setup
+├─ CI/CD pipeline scaffolding
+├─ Monitoring stack (Prometheus, Grafana)
+├─ Logging stack (ELK)
+└─ Tracing setup (Jaeger)
+
+Week 5-8: Core Services Implementation
+├─ Transaction Ingestion Service (MVP)
+│  ├─ gRPC server implementation
+│  ├─ Kafka producer
+│  ├─ Rate limiting / deduplication
+│  └─ Unit tests & integration tests
+├─ Fraud Detection Service
+│  ├─ ML model loading (pre-trained)
+│  ├─ Feature fetching from Redis
+│  ├─ Kafka consumer
+│  ├─ Inference pipeline
+│  └─ Result publishing
+└─ Testing: Local deployment + load tests
+
+Week 9-12: Supporting Services
+├─ Compliance Service
+│  ├─ PostgreSQL schema & migrations
+│  ├─ Kafka consumer
+│  ├─ Batch write optimization
+│  └─ Audit trail implementation
+├─ Alert Service
+│  ├─ WebSocket server
+│  ├─ Kafka consumer
+│  ├─ Alert prioritization logic
+│  └─ Connection management
+└─ Testing: End-to-end flow tests
+
+Week 13-16: Frontend & Analytics
+├─ Frontend API (BFF)
+│  ├─ REST endpoints
+│  ├─ WebSocket handlers
+│  ├─ Session management
+│  └─ Caching layer
+├─ React Dashboard
+│  ├─ Real-time alert component
+│  ├─ Historical search
+│  ├─ Analyst action tracking
+│  └─ Dashboard layout
+├─ Analytics Service
+│  ├─ Airflow DAGs
+│  ├─ Fraud pattern analysis
+│  ├─ Report generation
+│  └─ Scheduler setup
+└─ User acceptance testing
+
+Week 17-20: Hardening & Launch
+├─ Security assessment
+│  ├─ Penetration testing
+│  ├─ Vulnerability scan
+│  └─ Access control audit
+├─ Performance tuning
+│  ├─ Load testing (2000 TPS)
+│  ├─ Latency optimization
+│  └─ Resource sizing
+├─ Disaster recovery
+│  ├─ Failover testing
+│  ├─ Backup/restore procedures
+│  └─ RTO/RPO validation
+├─ Staff training
+│  ├─ Operations team
+│  ├─ Analyst team
+│  └─ Runbooks
+└─ Production deployment
+   ├─ Canary rollout (10%)
+   ├─ Full rollout (100%)
+   └─ Monitoring & support
+</div>
+
+<h2>Deployment Phases</h2>
+
+<table>
+    <tr>
+        <th>Phase</th>
+        <th>Duration</th>
+        <th>Key Activities</th>
+        <th>Deliverables</th>
+    </tr>
+    <tr>
+        <td>Foundation</td>
+        <td>Weeks 1-4</td>
+        <td>Infrastructure setup, CI/CD, monitoring</td>
+        <td>Cloud infrastructure ready, pipelines in place</td>
+    </tr>
+    <tr>
+        <td>Core Services</td>
+        <td>Weeks 5-12</td>
+        <td>Implement all 6 microservices</td>
+        <td>Fully functional system (testing)</td>
+    </tr>
+    <tr>
+        <td>Frontend & Analytics</td>
+        <td>Weeks 13-16</td>
+        <td>UI, dashboard, reporting</td>
+        <td>Complete user-facing application</td>
+    </tr>
+    <tr>
+        <td>Hardening & Launch</td>
+        <td>Weeks 17-20</td>
+        <td>Security, performance, DR testing, production</td>
+        <td>Production system live with 99.95% uptime</td>
+    </tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- TRADE-OFFS & RISK ANALYSIS -->
+<h1 id="tradeoffs">Trade-offs & Risk Analysis</h1>
+
+<h2>Architectural Trade-offs</h2>
+
+<h3>1. Kafka vs. AWS Kinesis</h3>
+
+<div class="callout info">
+<strong>Decision: Apache Kafka</strong>
+
+<strong>Kafka Advantages:</strong>
+<ul>
+    <li>Proven throughput: 1000+ TPS (tested in production)</li>
+    <li>7-day retention for event replay</li>
+    <li>Schema management with Confluent Schema Registry</li>
+    <li>Richer ecosystem and third-party integrations</li>
+</ul>
+
+<strong>Kinesis Advantages (not chosen):</strong>
+<ul>
+    <li>Fully managed by AWS (operational simplicity)</li>
+    <li>Automatic scaling without cluster management</li>
+    <li>Lower operational overhead</li>
+</ul>
+
+<strong>Rationale:</strong>
+Kafka provides better control, testability, and event replay capabilities critical for compliance replay. Additional operational complexity is acceptable given requirements.
+
+<strong>Cost Impact:</strong> +$5K/month for self-managed Kafka vs. managed Kinesis
+</div>
+
+<h3>2. Real-Time vs. Batch ML Inference</h3>
+
+<div class="callout info">
+<strong>Decision: Real-Time Synchronous Inference</strong>
+
+<strong>Real-Time Advantages:</strong>
+<ul>
+    <li>Meets &lt;500ms latency requirement</li>
+    <li>Regulatory requirement for real-time detection</li>
+    <li>Analyst visibility within seconds</li>
+</ul>
+
+<strong>Batch Advantages (not chosen):</strong>
+<ul>
+    <li>Lower compute cost (batch optimization)</li>
+    <li>Better model throughput (vectorization)</li>
+    <li>Simpler deployment</li>
+</ul>
+
+<strong>Rationale:</strong>
+Real-time detection is non-negotiable for fraud prevention. Batch processing creates regulatory gaps and fraud losses. Cost premium (~40%) justified by fraud prevention benefit.
+
+<strong>Cost Impact:</strong> +40% infrastructure cost vs. batch approach
+</div>
+
+<h3>3. PostgreSQL vs. NoSQL</h3>
+
+<div class="callout info">
+<strong>Decision: PostgreSQL</strong>
+
+<strong>PostgreSQL Advantages:</strong>
+<ul>
+    <li>ACID compliance (critical for financial data)</li>
+    <li>Complex compliance queries</li>
+    <li>Proven track record in financial systems</li>
+</ul>
+
+<strong>NoSQL Advantages (not chosen):</strong>
+<ul>
+    <li>Horizontal scalability (but not needed for single writer)</li>
+    <li>Schema flexibility</li>
+    <li>Lower per-operation cost</li>
+</ul>
+
+<strong>Rationale:</strong>
+Financial data must have ACID guarantees. NoSQL's eventual consistency is incompatible with compliance and audit requirements. Compliance is single writer (bottleneck is I/O, not sharding).
+
+<strong>Cost Impact:</strong> Slightly higher per-transaction cost but acceptable for compliance guarantees
+</div>
+
+<h2>Risk Analysis</h2>
+
+<h3>Major Risks & Mitigation</h3>
+
+<table>
+    <tr>
+        <th>Risk</th>
+        <th>Probability</th>
+        <th>Impact</th>
+        <th>Mitigation</th>
+    </tr>
+    <tr>
+        <td><strong>Kafka cluster failure</strong></td>
+        <td>Medium</td>
+        <td>High (data loss, service outage)</td>
+        <td>3-node cluster, 3x replication, RTO &lt;5 min</td>
+    </tr>
+    <tr>
+        <td><strong>ML model degradation</strong></td>
+        <td>High</td>
+        <td>Medium (false positives/negatives)</td>
+        <td>Model monitoring, canary deployments, A/B testing</td>
+    </tr>
+    <tr>
+        <td><strong>Database performance degradation</strong></td>
+        <td>Medium</td>
+        <td>High (query slowness, audit lag)</td>
+        <td>Read replicas, connection pooling, archival strategy</td>
+    </tr>
+    <tr>
+        <td><strong>Data breach / unauthorized access</strong></td>
+        <td>Low</td>
+        <td>Critical (regulatory violation, financial loss)</td>
+        <td>Encryption, MFA, IAM, audit logging, penetration testing</td>
+    </tr>
+    <tr>
+        <td><strong>Analyst alert fatigue</strong></td>
+        <td>High</td>
+        <td>Medium (alerts ignored, fraud missed)</td>
+        <td>Alert tuning, ML-based deduplication, analyst feedback loop</td>
+    </tr>
+    <tr>
+        <td><strong>Compliance audit failure</strong></td>
+        <td>Low</td>
+        <td>Critical (regulatory sanctions, fines)</td>
+        <td>Comprehensive audit trails, retention policies, compliance testing</td>
+    </tr>
+</table>
+
+<h2>Success Criteria</h2>
+
+<ul>
+    <li>✓ System processes 1,000 TPS with &lt;500ms P95 latency</li>
+    <li>✓ 99.95% availability (maximum 22 min downtime/month)</li>
+    <li>✓ Zero fraud transactions missed due to system failure</li>
+    <li>✓ 100% audit trail for compliance (7-year retention)</li>
+    <li>✓ Analysts receive alerts within 100ms</li>
+    <li>✓ All regulatory requirements met (PCI-DSS, SOX, AML/CFT)</li>
+    <li>✓ Cost per transaction < $0.001</li>
+    <li>✓ Deployment time < 5 minutes (canary to full rollout)</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- CONCLUSION -->
+<h1>Conclusion</h1>
+
+<p>This comprehensive solution design delivers a production-ready, cloud-native fraud detection system that meets all functional and non-functional requirements while maintaining regulatory compliance and operational excellence.</p>
+
+<div class="callout success">
+<strong>Key Achievements:</strong>
+
+<ul>
+    <li><strong>Real-Time Detection:</strong> &lt;300ms end-to-end latency (target &lt;500ms)</li>
+    <li><strong>High Throughput:</strong> 1,000 TPS peak with 2,000 TPS burst capacity</li>
+    <li><strong>Resilience:</strong> 99.95% availability with multi-AZ deployment</li>
+    <li><strong>Scalability:</strong> Elastic scaling from 3-20+ replicas per service</li>
+    <li><strong>Compliance:</strong> 100% transaction audit trail, 7-year retention, PCI-DSS/SOX/AML-CFT ready</li>
+    <li><strong>Observability:</strong> Comprehensive metrics, logs, and traces</li>
+    <li><strong>Security:</strong> Defense-in-depth with encryption, authentication, and authorization</li>
+</ul>
+</div>
+
+<p>The architecture prioritizes <strong>reliability, scalability, compliance, and operational visibility</strong> while maintaining cost-efficiency through elastic scaling. The 20-week implementation roadmap provides a structured path from infrastructure setup through production launch with comprehensive hardening and testing phases.</p>
+
+<p>This design replaces the aging batch-driven system with a modern, event-driven platform that enables real-time fraud detection, analyst visibility, and regulatory compliance—delivering significant business value and risk reduction.</p>
+
+<div class="footer">
+    <p><strong>Document Information</strong></p>
+    <p>Title: Real-Time Fraud Detection System - Complete Solution Design Report</p>
+    <p>Date: November 28, 2026 | Version: 1.0 (Final) | Status: Ready for Implementation</p>
+    <p>All diagrams, specifications, and recommendations are production-ready and comprehensive.</p>
+    <p><em>To convert this HTML to PDF: Open in browser (Chrome, Firefox, Safari) → Print → Save as PDF</em></p>
+</div>
+
+</div>
+</body>
+</html>
